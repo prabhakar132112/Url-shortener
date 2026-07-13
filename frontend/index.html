@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snip — URL Shortener</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔗 Snip</h1>
+      <p class="subtitle">Paste a long link. Get a short one. Track clicks.</p>
+    </header>
+
+    <form id="shorten-form" class="card">
+      <div class="field">
+        <label for="url-input">Long URL</label>
+        <input
+          type="text"
+          id="url-input"
+          placeholder="https://example.com/some/very/long/path"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="custom-code-input">Custom code (optional)</label>
+        <input
+          type="text"
+          id="custom-code-input"
+          placeholder="e.g. my-link"
+        />
+      </div>
+
+      <button type="submit" id="submit-btn">Shorten it</button>
+      <p id="form-error" class="error hidden"></p>
+    </form>
+
+    <div id="result-card" class="card result hidden">
+      <p class="result-label">Your short link:</p>
+      <div class="result-row">
+        <a id="result-link" href="#" target="_blank"></a>
+        <button id="copy-btn">Copy</button>
+      </div>
+    </div>
+
+    <section class="history">
+      <div class="history-header">
+        <h2>Your links</h2>
+        <button id="refresh-btn" title="Refresh list">⟳ Refresh</button>
+      </div>
+      <div id="links-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
